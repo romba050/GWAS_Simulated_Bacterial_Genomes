@@ -1,0 +1,154 @@
+SetRand(2345): # sets a seed (use this with any number, if you want reproducable results)
+
+### parameters for root genome
+
+realorganism := 's_aureus_EnsemblBacteria.db';
+###
+
+### substitution models
+## model definition
+
+substModels := [
+SubstitutionModel('CPAM'),
+SubstitutionModel('TN93', [.3, .4, .7], [seq(0.25,4)], true),
+NULL
+]:
+
+# when no substitution model is given (pure gap simulation), select block size for gaps
+blocksize := 3:
+###
+
+### parameters for gap model
+## model definition
+
+# available models: ZIPF, NEGBIN, GEOM, QG (see manual for details on parameters)
+indelModels := [
+IndelModel(0.00005,'ZIPF', [1.821], 50),
+NULL
+]:
+###
+
+### parameters for among site rate variability
+# areaPath := 'realseed/areaSet.drw'; # user defined domains (with custom root genome)
+
+## model definition
+
+rateVarModels := [
+RateVarModel('Gamma', 5, 0.01, 1),
+NULL
+]:
+###
+
+###
+## model selection
+seqTypes := [[1,1,1,'type1'], [2,1,1,'type2']]:
+
+seqTypeAssignments := [0.75, 0.25]:
+
+## type switch
+modelSwitchS := [[1,0],[0,1]]:
+modelSwitchD := [[1,0],[0,1]]:
+###
+
+
+# GC content amelioration
+#targetFreqs := ['Random']: # creates random target frequencies for all leaf species (overrides frequencies supplied in substitution model above)
+
+
+### tree parameters
+
+treeType := 'BDTree':       # BDTree, ToLSample, Custom
+mutRate := 100;        # PAM distance from origin to recent species (for random trees)
+scaleTree := false:          # scale tree to match Pam distance defined below (parameter mutRate)
+birthRate := 0.01:            # b parameter (for BDTree)
+deathRate := 0.001:           # d parameter (for BDTree)
+NSpecies := 3:            # number of species in the tree (for BD and ToL)
+ultrametric := false:     # for BDTree: should resulting tree be ultrametric
+
+#treeFile := 'tree.drw': # path to tree file with tree in darwin or Newick format OR a darwin tree structure
+# unitIsPam := true:   # set to false if branch lengths are in substitutions per site, set rate parameters accordingly.
+###
+
+
+### rate variation among sequences
+
+amongGeneDistr := 'None': # distribution of rates among genes. Use 'None' for no variation or 'Custom'
+                           # for using custom rates from file stored at aGPath.
+aGAlpha := 1:              # Shape parameter of among gene distribution. The mean is always moved to 1
+                           # in order to keep the mean branch length.
+aGPath := 'realseed/customRates.drw': # path to file with custom rates (see example file, only for custom root sequences)
+###
+
+### parameters for gene duplication
+
+geneDuplRate := 0.0005;    # rate that gene duplication occurs
+  transDupl := 0.5;     # ratio of tranlocation after duplication
+  numberDupl := 5;     # maximal number of genes involved in one duplication
+  fissionDupl := 0;   # rate of fission after duplication of a single gene
+  fusionDupl := 0;    # rate of fusion of two genes after duplication
+## duplicate evolves as pseudogene  (permanent rate change for duplicate)
+  P_pseudogene := 0: # probability of duplicate becoming a pseudogene
+  ratefac_pseudogene := 0.9: # rate change factor 
+## duplicate evolves under neofunctionalization (temporary rate change for duplicate)
+  P_neofunc := 0:          # probability of duplicate undergoing neofunctionalization
+  ratefac_neofunc := 1.5:    # rate change factor
+  life_neofunc := 10:        # life of increased rate (time to normalization of rate)
+## both copies evolving by subfunctionalization (temporary rate change for original and duplicate)
+  P_subfunc := 0:           # probability of both genes undergoing subfunctionalization
+  ratefac_subfunc := 1.2:     # rate change factor
+  life_subfunc := 10:         # life of rate change (time to normalization of rate)
+###  
+  
+### parameters for gene loss 
+geneLossRate := 0.0005;    # rate that gene loss occurs
+ numberLoss := 5:    # maximal number of genes involved in one duplication
+###
+
+### parameters for lateral gene transfer
+lgtRate := 0.0005;         # rate that single lateral gene transfer occurs
+  orthRep := 0;       # how much of the transfer will be orthologous
+                       # replacement (rest is novel gene acquisition)
+lgtGRate := 0.00005;	       # rate that lateral gene transfer of groups occurs
+  lgtGSize := 10;      # number of genes which are transferred in one go
+###
+
+### parameters for genome rearrangement
+invers := 0.00;	       # rate that gene inversion occurs
+  invSize := 1;        # number of genes which are inversed in one go
+transloc := 0.00;	       # rate that gene translocation occurs
+  transSize := 1;      # number of genes which are translocated in one go
+invtrans := 0.10;	       # rate that inversed translocation occurs
+###
+
+### parameters for gene fusion/fission
+fissionRate := 0;      # rate of gene fissions without prior duplication
+fusionRate := 0;       # rate of gene fusions occuring without prior duplication of fused genes
+  numberFusion := 3:   # maximum number of genes fused in one fusion event
+###
+
+### parameters for adding ambiguities to the final sequences -> bad because inserting Xs results in fewer useable SNPs
+#ambiguousCharMean := 0.1:
+#ambiguousCharVar := 0.009:
+
+# simulation name
+mname := 's_aureus_EnsemblBacteria';
+
+# select the output you want (apart from the species tree and genomes)
+# - at least one output format (DarwinDB/Fasta) has to be selected
+# - at least one output format (DarwinTree/Newick) has to be selected
+simOutput := {
+#              'GeneTrees',  # all gene trees
+#              'DarwinTree', # output trees in Darwin format
+              'Newick',     # output trees in Newick format
+              'MSA',        # MSAs of all related sequences
+#              'VP',         # pairwise evolutionary relationships (ortho/para/xenologs)
+#              'DarwinDB',   # output genomes as Darwin databases
+              'Fasta',      # output genomes as Fasta files
+#              'Ancestral',  # output ancestral genomes
+#              'Dup',        # output ancestral sequences at time of gene duplications
+              NULL}:
+
+# directories for file storage
+#wdir := '~/alf-data/'; # default is current working directory, can also be set as argument of alfsim
+#dbdir := 'DB/'; # subdirectory for final sequence files (default is DB/)
+#dbAncdir := 'DBancestral/'; # subdirectory for ancestral sequence files (default is DBancestral)

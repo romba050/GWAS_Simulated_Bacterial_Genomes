@@ -1,0 +1,209 @@
+python: can't open file 'pipeline': [Errno 2] No such file or directory
+Reading output/output_N250/s_aureus_EnsemblBacteria/MSA/MSA_all_dna.phy...
+The lists 'IIDS' and 'sequences' from <MSA>.phy file are saved as text under output/output_N250/concatDNA/IIDS_and_sequences
+Concatenated sequences from <MSA>.phy file saved under output/output_N250/concatDNA/concatDNA.phy
+########################################
+--------------concatDNA done------------
+########################################
+195.13user 13.84system 3:29.05elapsed 99%CPU (0avgtext+0avgdata 1224244maxresident)k
+1904000inputs+3656040outputs (0major+4117191minor)pagefaults 0swaps
+['concatDNA']
+------------------------concatDNA------------------------
+Pipeline done. Files saved under output/output_N250.
+################################################################################
+
+@----------------------------------------------------------@
+|        PLINK!       |     v1.07      |   10/Aug/2009     |
+|----------------------------------------------------------|
+|  (C) 2009 Shaun Purcell, GNU General Public License, v2  |
+|----------------------------------------------------------|
+|  For documentation, citation & bug-report instructions:  |
+|        http://pngu.mgh.harvard.edu/purcell/plink/        |
+@----------------------------------------------------------@
+
+Skipping web check... [ --noweb ] 
+Writing this text to log file [ SNPs.log ]
+Analysis started: Mon Oct 10 14:01:31 2016
+
+Options in effect:
+	--noweb
+	--file SNPs
+	--out SNPs
+	--make-bed
+	--map3
+
+30691 (of 30691) markers to be included from [ SNPs.map ]
+Warning, found 250 individuals with ambiguous sex codes
+Writing list of these individuals to [ SNPs.nosex ]
+250 individuals read from [ SNPs.ped ] 
+250 individuals with nonmissing phenotypes
+Assuming a disease phenotype (1=unaff, 2=aff, 0=miss)
+Missing phenotype value is also -9
+131 cases, 119 controls and 0 missing
+0 males, 0 females, and 250 of unspecified sex
+Before frequency and genotyping pruning, there are 30691 SNPs
+250 founders and 0 non-founders found
+Total genotyping rate in remaining individuals is 1
+0 SNPs failed missingness test ( GENO > 1 )
+0 SNPs failed frequency test ( MAF < 0 )
+After frequency and genotyping pruning, there are 30691 SNPs
+After filtering, 131 cases, 119 controls and 0 missing
+After filtering, 0 males, 0 females, and 250 of unspecified sex
+Writing pedigree information to [ SNPs.fam ] 
+Writing map (extended format) information to [ SNPs.bim ] 
+Writing genotype bitfile to [ SNPs.bed ] 
+Using (default) SNP-major mode
+
+Analysis finished: Mon Oct 10 14:01:34 2016
+
+{1243444 : 'T'}
+Reading IIDS and sequences from text file...
+Searching for SNPs...
+#####################################
+9728 SNPs have been found over an alignment of length 3743763. (~ 0%)
+
+1931 out of 9728 SNPs are biallelic. (~ 19%)
+2428 out of 9728 SNPs are triallelic. (~ 24%)
+5369 out of 9728 SNPs are quadrallelic. (~ 55%)
+#####################################
+Assigning phenotypes...
+IIDs of affected individuals: ['S1', 'S3', 'S4', 'S5', 'S7', 'S10', 'S12', 'S14', 'S18', 'S24', 'S25', 'S26', 'S30', 'S31', 'S32', 'S33', 'S34', 'S41', 'S42', 'S47', 'S48', 'S49', 'S50', 'S51', 'S52', 'S56', 'S58', 'S59', 'S60', 'S61', 'S62', 'S63', 'S65', 'S67', 'S70', 'S71', 'S74', 'S76', 'S78', 'S79', 'S80', 'S82', 'S83', 'S86', 'S87', 'S89', 'S94', 'S99', 'S102', 'S103', 'S104', 'S105', 'S107', 'S110', 'S111', 'S115', 'S116', 'S118', 'S119', 'S120', 'S121', 'S122', 'S127', 'S128', 'S129', 'S130', 'S131', 'S132', 'S133', 'S134', 'S135', 'S137', 'S138', 'S139', 'S141', 'S143', 'S144', 'S145', 'S149', 'S151', 'S152', 'S156', 'S157', 'S159', 'S160', 'S161', 'S163', 'S166', 'S168', 'S170', 'S171', 'S172', 'S173', 'S177', 'S178', 'S179', 'S184', 'S186', 'S187', 'S189', 'S190', 'S191', 'S192', 'S193', 'S194', 'S195', 'S196', 'S202', 'S203', 'S204', 'S206', 'S208', 'S211', 'S212', 'S213', 'S214', 'S215', 'S217', 'S226', 'S228', 'S230', 'S234', 'S236', 'S238', 'S240', 'S241', 'S242', 'S243', 'S244', 'S245', 'S246']
+131 out of 250 individuals have the phenotype. (~ 52%)
+Writing SNPs.ped, SNPs.map and pheno.txt...
+length of dList = 9728
+lenBin = 30691
+SNPmatrix initialized
+SNPmatrix filled
+########################################
+--------findSNPs_assignPheno done-------
+########################################
+20.40user 14.84system 0:35.89elapsed 98%CPU (0avgtext+0avgdata 2915336maxresident)k
+2328inputs+66856outputs (1major+1151587minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+single_snp function terminated
+manhattan_plot function started
+manhattan_plot function terminated
+########################################
+   sid_index        SNP  Chr  GenDist   ChrPos        PValue  SnpWeight  SnpWeightSE  SnpFractVarExpl  Mixing  Nullh2
+0       9690  snp2943.1    0        0  1533938  9.013586e-11   0.197387     0.029131         0.395230     0.0     0.0
+1      11765  snp3626.0    0        0  1596740  3.128667e-10   0.192048     0.029275         0.384538     0.0     0.0
+2      13029  snp4019.0    0        0  1678503  1.020981e-09   0.186788     0.029412         0.374007     0.0     0.0
+3       9685  snp2942.0    0        0  1533937  3.062945e-09   0.181728     0.029539         0.363875     0.0     0.0
+4       9689  snp2943.0    0        0  1533938  6.491191e-09   0.178164     0.029627         0.356739     0.0     0.0
+5       3443  snp1017.1    0        0   444895  7.263799e-09  -0.177623     0.029640         0.355655     0.0     0.0
+6      11766  snp3626.1    0        0  1596740  7.661107e-09   0.177366     0.029646         0.355141     0.0     0.0
+7      12303  snp3809.0    0        0  1597350  2.884491e-08   0.170814     0.029801         0.342023     0.0     0.0
+8      12305  snp3809.2    0        0  1597350  3.460373e-08   0.169891     0.029822         0.340173     0.0     0.0
+9      22926  snp7157.1    0        0  2777358  3.092140e-07   0.158275     0.030079         0.316915     0.0     0.0
+########################################
+########################################
+--------------FaSTLMM done--------------
+########################################
+2.79user 0.12system 0:03.90elapsed 74%CPU (0avgtext+0avgdata 112564maxresident)k
+85336inputs+6016outputs (82major+81915minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {1243444 : 'T'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N250.
+################################################################################
+
+@----------------------------------------------------------@
+|        PLINK!       |     v1.07      |   10/Aug/2009     |
+|----------------------------------------------------------|
+|  (C) 2009 Shaun Purcell, GNU General Public License, v2  |
+|----------------------------------------------------------|
+|  For documentation, citation & bug-report instructions:  |
+|        http://pngu.mgh.harvard.edu/purcell/plink/        |
+@----------------------------------------------------------@
+
+Skipping web check... [ --noweb ] 
+Writing this text to log file [ SNPs.log ]
+Analysis started: Mon Oct 10 17:34:42 2016
+
+Options in effect:
+	--noweb
+	--file SNPs
+	--out SNPs
+	--make-bed
+	--map3
+
+30691 (of 30691) markers to be included from [ SNPs.map ]
+Warning, found 250 individuals with ambiguous sex codes
+Writing list of these individuals to [ SNPs.nosex ]
+250 individuals read from [ SNPs.ped ] 
+250 individuals with nonmissing phenotypes
+Assuming a disease phenotype (1=unaff, 2=aff, 0=miss)
+Missing phenotype value is also -9
+76 cases, 174 controls and 0 missing
+0 males, 0 females, and 250 of unspecified sex
+Before frequency and genotyping pruning, there are 30691 SNPs
+250 founders and 0 non-founders found
+Total genotyping rate in remaining individuals is 1
+0 SNPs failed missingness test ( GENO > 1 )
+0 SNPs failed frequency test ( MAF < 0 )
+After frequency and genotyping pruning, there are 30691 SNPs
+After filtering, 76 cases, 174 controls and 0 missing
+After filtering, 0 males, 0 females, and 250 of unspecified sex
+Writing pedigree information to [ SNPs.fam ] 
+Writing map (extended format) information to [ SNPs.bim ] 
+Writing genotype bitfile to [ SNPs.bed ] 
+Using (default) SNP-major mode
+
+Analysis finished: Mon Oct 10 17:34:45 2016
+
+{444895 : 'C', 1533938 : 'A'}
+Reading IIDS and sequences from text file...
+Searching for SNPs...
+#####################################
+9728 SNPs have been found over an alignment of length 3743763. (~ 0%)
+
+1931 out of 9728 SNPs are biallelic. (~ 19%)
+2428 out of 9728 SNPs are triallelic. (~ 24%)
+5369 out of 9728 SNPs are quadrallelic. (~ 55%)
+#####################################
+Assigning phenotypes...
+IIDs of affected individuals: ['S2', 'S4', 'S5', 'S6', 'S9', 'S10', 'S12', 'S14', 'S15', 'S16', 'S19', 'S20', 'S22', 'S25', 'S26', 'S30', 'S31', 'S34', 'S38', 'S40', 'S41', 'S45', 'S47', 'S48', 'S53', 'S55', 'S56', 'S58', 'S59', 'S60', 'S62', 'S66', 'S67', 'S70', 'S71', 'S73', 'S75', 'S80', 'S83', 'S85', 'S87', 'S91', 'S92', 'S95', 'S97', 'S102', 'S115', 'S117', 'S122', 'S123', 'S136', 'S140', 'S146', 'S148', 'S149', 'S150', 'S154', 'S159', 'S161', 'S164', 'S165', 'S171', 'S177', 'S181', 'S192', 'S193', 'S195', 'S200', 'S207', 'S210', 'S212', 'S228', 'S232', 'S235', 'S238', 'S245']
+76 out of 250 individuals have the phenotype. (~ 30%)
+Writing SNPs.ped, SNPs.map and pheno.txt...
+length of dList = 9728
+lenBin = 30691
+SNPmatrix initialized
+SNPmatrix filled
+########################################
+--------findSNPs_assignPheno done-------
+########################################
+20.58user 12.74system 0:33.44elapsed 99%CPU (0avgtext+0avgdata 2915172maxresident)k
+10296inputs+68048outputs (15major+1239031minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+single_snp function terminated
+manhattan_plot function started
+manhattan_plot function terminated
+########################################
+   sid_index        SNP  Chr  GenDist   ChrPos        PValue  SnpWeight  SnpWeightSE  SnpFractVarExpl  Mixing  Nullh2
+0       3443  snp1017.1    0        0   444895  1.860118e-28   0.287427     0.022804         0.624865     0.0     0.0
+1      23645  snp7390.1    0        0  2951099  5.373716e-27  -0.281221     0.023114         0.611374     0.0     0.0
+2      18936  snp5858.0    0        0  2329595  3.445657e-25  -0.273110     0.023503         0.593739     0.0     0.0
+3      15317  snp4659.1    0        0  1954572  8.012314e-25   0.271402     0.023583         0.590026     0.0     0.0
+4      15316  snp4659.0    0        0  1954572  1.169880e-23   0.265825     0.023838         0.577903     0.0     0.0
+5       9911    snp3015    0        0  1534065  1.650443e-23  -0.265093     0.023870         0.576310     0.0     0.0
+6      29789  snp9429.1    0        0  3365437  1.986462e-23  -0.264696     0.023888         0.575449     0.0     0.0
+7      18937  snp5858.1    0        0  2329595  3.274933e-23  -0.263621     0.023936         0.573111     0.0     0.0
+8      13180  snp4059.1    0        0  1678611  1.722318e-22  -0.259989     0.024096         0.565216     0.0     0.0
+9      21559  snp6718.0    0        0  2775629  3.200293e-21   0.253351     0.024379         0.550783     0.0     0.0
+########################################
+########################################
+--------------FaSTLMM done--------------
+########################################
+2.73user 0.13system 0:03.05elapsed 93%CPU (0avgtext+0avgdata 111240maxresident)k
+4496inputs+6104outputs (4major+76643minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {444895 : 'C', 1533938 : 'A'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N250.
+################################################################################

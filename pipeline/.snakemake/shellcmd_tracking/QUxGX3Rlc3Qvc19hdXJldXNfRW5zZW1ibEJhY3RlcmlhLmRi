@@ -1,0 +1,1 @@
+fasta2darwin ALF_test/s_aureus_EnsemblBacteria.fa -d > ALF_test/s_aureus_EnsemblBacteria.db

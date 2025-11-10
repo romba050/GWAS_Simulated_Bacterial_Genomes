@@ -1,0 +1,37 @@
+{977010 : 'C'}
+Reading IIDS and sequences from text file...
+Searching for SNPs...
+#####################################
+No SNPs found in MSA.
+#####################################
+Command exited with non-zero status 1
+10.22user 48.55system 0:59.17elapsed 99%CPU (0avgtext+0avgdata 11783832maxresident)k
+7702040inputs+16outputs (0major+4895566minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+Traceback (most recent call last):
+  File "single_snp_at.py", line 55, in <module>
+    results_df = single_snp(bed_fn,  pheno_fn, output_file_name="{}/results.ods".format(io_folder))
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/fastlmm/association/single_snp.py", line 142, in single_snp
+    pheno = _pheno_fixup(pheno).read()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 452, in read
+    val = self._read(None, None, order, dtype, force_python_only, view_ok)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 210, in _read
+    self._run_once()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 95, in _run_once
+    self._row = SnpReader._read_fam(self.filename,remove_suffix="bed")
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 655, in _read_fam
+    iid = np.loadtxt(famfile, dtype = 'str',usecols=(0,1),comments=None)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/numpy/lib/npyio.py", line 803, in loadtxt
+    fh = iter(open(fname, 'U'))
+IOError: [Errno 2] No such file or directory: 'output/output_N600/pheno_assigned/pheno.txt.fam'
+Command exited with non-zero status 1
+0.55user 0.06system 0:00.71elapsed 87%CPU (0avgtext+0avgdata 88324maxresident)k
+0inputs+32outputs (0major+28696minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {977010 : 'C'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N600.
+################################################################################

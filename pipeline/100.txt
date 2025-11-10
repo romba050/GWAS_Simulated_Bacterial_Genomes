@@ -1,0 +1,317 @@
+FASTLMM is not executable.
+Only fasta2darwin alfsim concatDNA findSNPs_assignPheno and FaSTLMM are allowed as executables.
+  File "findSNPs_assignPheno.py", line 248
+    print("{} SNPs have been found over an alignment of length {}. (~ {}%)".format(len(SNP_list), , (len(SNP_list)*100)/len(SNP_list)))
+                                                                                                  ^
+SyntaxError: invalid syntax
+Command exited with non-zero status 1
+0.00user 0.00system 0:00.04elapsed 25%CPU (0avgtext+0avgdata 6928maxresident)k
+32inputs+0outputs (0major+875minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+Traceback (most recent call last):
+  File "single_snp_at.py", line 55, in <module>
+    results_df = single_snp(bed_fn,  pheno_fn, output_file_name="{}/results.ods".format(io_folder))
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/fastlmm/association/single_snp.py", line 142, in single_snp
+    pheno = _pheno_fixup(pheno).read()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 452, in read
+    val = self._read(None, None, order, dtype, force_python_only, view_ok)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 210, in _read
+    self._run_once()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 95, in _run_once
+    self._row = SnpReader._read_fam(self.filename,remove_suffix="bed")
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 655, in _read_fam
+    iid = np.loadtxt(famfile, dtype = 'str',usecols=(0,1),comments=None)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/numpy/lib/npyio.py", line 803, in loadtxt
+    fh = iter(open(fname, 'U'))
+IOError: [Errno 2] No such file or directory: 'output/output_N100/pheno_assigned/pheno.txt.fam'
+Command exited with non-zero status 1
+0.84user 0.31system 0:06.98elapsed 16%CPU (0avgtext+0avgdata 87548maxresident)k
+176144inputs+40outputs (108major+42587minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {90516 : 'G'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N100.
+################################################################################
+  File "findSNPs_assignPheno.py", line 248
+    print("{} SNPs have been found over an alignment of length {}. (~ {}%)".format(len(SNP_list), , (len(SNP_list)*100)/len(SNP_list)))
+                                                                                                  ^
+SyntaxError: invalid syntax
+Command exited with non-zero status 1
+0.01user 0.00system 0:00.07elapsed 22%CPU (0avgtext+0avgdata 6800maxresident)k
+32inputs+8outputs (0major+871minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+Traceback (most recent call last):
+  File "single_snp_at.py", line 55, in <module>
+    results_df = single_snp(bed_fn,  pheno_fn, output_file_name="{}/results.ods".format(io_folder))
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/fastlmm/association/single_snp.py", line 142, in single_snp
+    pheno = _pheno_fixup(pheno).read()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 452, in read
+    val = self._read(None, None, order, dtype, force_python_only, view_ok)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 210, in _read
+    self._run_once()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 95, in _run_once
+    self._row = SnpReader._read_fam(self.filename,remove_suffix="bed")
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 655, in _read_fam
+    iid = np.loadtxt(famfile, dtype = 'str',usecols=(0,1),comments=None)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/numpy/lib/npyio.py", line 803, in loadtxt
+    fh = iter(open(fname, 'U'))
+IOError: [Errno 2] No such file or directory: 'output/output_N100/pheno_assigned/pheno.txt.fam'
+Command exited with non-zero status 1
+0.74user 0.17system 0:16.24elapsed 5%CPU (0avgtext+0avgdata 88488maxresident)k
+52680inputs+40outputs (61major+28541minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {90516 : 'G'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N100.
+################################################################################
+  File "findSNPs_assignPheno.py", line 248
+    print("{} SNPs have been found over an alignment of length {}. (~ {}%)".format(len(SNP_list), , (len(SNP_list)*100)/len(SNP_list)))
+                                                                                                  ^
+SyntaxError: invalid syntax
+Command exited with non-zero status 1
+0.00user 0.00system 0:00.01elapsed 88%CPU (0avgtext+0avgdata 6764maxresident)k
+0inputs+8outputs (0major+873minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+Traceback (most recent call last):
+  File "single_snp_at.py", line 55, in <module>
+    results_df = single_snp(bed_fn,  pheno_fn, output_file_name="{}/results.ods".format(io_folder))
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/fastlmm/association/single_snp.py", line 142, in single_snp
+    pheno = _pheno_fixup(pheno).read()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 452, in read
+    val = self._read(None, None, order, dtype, force_python_only, view_ok)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 210, in _read
+    self._run_once()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 95, in _run_once
+    self._row = SnpReader._read_fam(self.filename,remove_suffix="bed")
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 655, in _read_fam
+    iid = np.loadtxt(famfile, dtype = 'str',usecols=(0,1),comments=None)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/numpy/lib/npyio.py", line 803, in loadtxt
+    fh = iter(open(fname, 'U'))
+IOError: [Errno 2] No such file or directory: 'output/output_N100/pheno_assigned/pheno.txt.fam'
+Command exited with non-zero status 1
+0.58user 0.12system 0:01.51elapsed 46%CPU (0avgtext+0avgdata 87880maxresident)k
+73928inputs+32outputs (57major+28529minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {90516 : 'G'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N100.
+################################################################################
+{90516 : 'G'}
+Reading IIDS and sequences from text file...
+Searching for SNPs...
+#####################################
+161333 SNPs have been found over an alignment of length 3032313. (~ 5%)
+()
+45900 out of 161333 SNPs are biallelic. (~ 28%)
+44552 out of 161333 SNPs are triallelic. (~ 27%)
+70881 out of 161333 SNPs are quadrallelic. (~ 43%)
+#####################################
+Assigning phenotypes...
+IIDs of affected individuals: ['S1', 'S7', 'S8', 'S9', 'S11', 'S12', 'S13', 'S16', 'S18', 'S19', 'S21', 'S22', 'S23', 'S24', 'S25', 'S28', 'S30', 'S34', 'S36', 'S42', 'S44', 'S46', 'S48', 'S49', 'S52', 'S53', 'S54', 'S55', 'S56', 'S57', 'S61', 'S63', 'S64', 'S66', 'S67', 'S68', 'S75', 'S78', 'S82', 'S87', 'S88', 'S92']
+Traceback (most recent call last):
+  File "findSNPs_assignPheno.py", line 391, in <module>
+    main(sys.argv[1], sys.argv[2], sys.argv[3])
+  File "findSNPs_assignPheno.py", line 269, in main
+    print("{} out of {} individuals have the phenotype. (~ {}%)".format(len(affectedSeqs), len(sequences)), (len(affectedSeqs)*100)/len(sequences))
+IndexError: tuple index out of range
+Command exited with non-zero status 1
+18.66user 4.53system 0:24.41elapsed 95%CPU (0avgtext+0avgdata 1007232maxresident)k
+591712inputs+24outputs (0major+552719minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+Traceback (most recent call last):
+  File "single_snp_at.py", line 55, in <module>
+    results_df = single_snp(bed_fn,  pheno_fn, output_file_name="{}/results.ods".format(io_folder))
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/fastlmm/association/single_snp.py", line 142, in single_snp
+    pheno = _pheno_fixup(pheno).read()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 452, in read
+    val = self._read(None, None, order, dtype, force_python_only, view_ok)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 210, in _read
+    self._run_once()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 95, in _run_once
+    self._row = SnpReader._read_fam(self.filename,remove_suffix="bed")
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 655, in _read_fam
+    iid = np.loadtxt(famfile, dtype = 'str',usecols=(0,1),comments=None)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/numpy/lib/npyio.py", line 803, in loadtxt
+    fh = iter(open(fname, 'U'))
+IOError: [Errno 2] No such file or directory: 'output/output_N100/pheno_assigned/pheno.txt.fam'
+Command exited with non-zero status 1
+0.54user 0.10system 0:00.69elapsed 93%CPU (0avgtext+0avgdata 88024maxresident)k
+0inputs+32outputs (0major+28590minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {90516 : 'G'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N100.
+################################################################################
+  File "findSNPs_assignPheno.py", line 271
+    with open("{}/info.txt".format(output_folder), "a") as info_file:	#n_snps_and_affected_list
+       ^
+SyntaxError: invalid syntax
+Command exited with non-zero status 1
+0.01user 0.00system 0:00.01elapsed 94%CPU (0avgtext+0avgdata 6856maxresident)k
+0inputs+8outputs (0major+888minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+Traceback (most recent call last):
+  File "single_snp_at.py", line 55, in <module>
+    results_df = single_snp(bed_fn,  pheno_fn, output_file_name="{}/results.ods".format(io_folder))
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/fastlmm/association/single_snp.py", line 142, in single_snp
+    pheno = _pheno_fixup(pheno).read()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 452, in read
+    val = self._read(None, None, order, dtype, force_python_only, view_ok)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 210, in _read
+    self._run_once()
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py", line 95, in _run_once
+    self._row = SnpReader._read_fam(self.filename,remove_suffix="bed")
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/snpreader.py", line 655, in _read_fam
+    iid = np.loadtxt(famfile, dtype = 'str',usecols=(0,1),comments=None)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/numpy/lib/npyio.py", line 803, in loadtxt
+    fh = iter(open(fname, 'U'))
+IOError: [Errno 2] No such file or directory: 'output/output_N100/pheno_assigned/pheno.txt.fam'
+Command exited with non-zero status 1
+0.56user 0.08system 0:00.70elapsed 92%CPU (0avgtext+0avgdata 87752maxresident)k
+8inputs+40outputs (1major+28584minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {90516 : 'G'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N100.
+################################################################################
+
+@----------------------------------------------------------@
+|        PLINK!       |     v1.07      |   10/Aug/2009     |
+|----------------------------------------------------------|
+|  (C) 2009 Shaun Purcell, GNU General Public License, v2  |
+|----------------------------------------------------------|
+|  For documentation, citation & bug-report instructions:  |
+|        http://pngu.mgh.harvard.edu/purcell/plink/        |
+@----------------------------------------------------------@
+
+Skipping web check... [ --noweb ] 
+Writing this text to log file [ SNPs.log ]
+Analysis started: Thu Oct  6 23:09:22 2016
+
+Options in effect:
+	--noweb
+	--file SNPs
+	--out SNPs
+	--make-bed
+	--map3
+
+463080 (of 463080) markers to be included from [ SNPs.map ]
+Warning, found 100 individuals with ambiguous sex codes
+Writing list of these individuals to [ SNPs.nosex ]
+100 individuals read from [ SNPs.ped ] 
+100 individuals with nonmissing phenotypes
+Assuming a disease phenotype (1=unaff, 2=aff, 0=miss)
+Missing phenotype value is also -9
+42 cases, 58 controls and 0 missing
+0 males, 0 females, and 100 of unspecified sex
+Before frequency and genotyping pruning, there are 463080 SNPs
+100 founders and 0 non-founders found
+Total genotyping rate in remaining individuals is 1
+0 SNPs failed missingness test ( GENO > 1 )
+0 SNPs failed frequency test ( MAF < 0 )
+After frequency and genotyping pruning, there are 463080 SNPs
+After filtering, 42 cases, 58 controls and 0 missing
+After filtering, 0 males, 0 females, and 100 of unspecified sex
+Writing pedigree information to [ SNPs.fam ] 
+Writing map (extended format) information to [ SNPs.bim ] 
+Writing genotype bitfile to [ SNPs.bed ] 
+Using (default) SNP-major mode
+
+Analysis finished: Thu Oct  6 23:09:48 2016
+
+{90516 : 'G'}
+Reading IIDS and sequences from text file...
+Searching for SNPs...
+#####################################
+161333 SNPs have been found over an alignment of length 3032313. (~ 5%)
+
+45900 out of 161333 SNPs are biallelic. (~ 28%)
+44552 out of 161333 SNPs are triallelic. (~ 27%)
+70881 out of 161333 SNPs are quadrallelic. (~ 43%)
+#####################################
+Assigning phenotypes...
+IIDs of affected individuals: ['S1', 'S7', 'S8', 'S9', 'S11', 'S12', 'S13', 'S16', 'S18', 'S19', 'S21', 'S22', 'S23', 'S24', 'S25', 'S28', 'S30', 'S34', 'S36', 'S42', 'S44', 'S46', 'S48', 'S49', 'S52', 'S53', 'S54', 'S55', 'S56', 'S57', 'S61', 'S63', 'S64', 'S66', 'S67', 'S68', 'S75', 'S78', 'S82', 'S87', 'S88', 'S92']
+42 out of 100 individuals have the phenotype. (~ 42%)
+Writing SNPs.ped, SNPs.map and pheno.txt...
+length of dList = 161333
+lenBin = 463080
+SNPmatrix initialized
+SNPmatrix filled
+########################################
+--------findSNPs_assignPheno done-------
+########################################
+92.89user 23.74system 1:58.94elapsed 98%CPU (0avgtext+0avgdata 1354364maxresident)k
+633272inputs+432560outputs (33major+1688686minor)pagefaults 0swaps
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+single_snp function terminated
+manhattan_plot function started
+manhattan_plot function terminated
+########################################
+   sid_index          SNP  Chr  GenDist   ChrPos        PValue  SnpWeight  SnpWeightSE  SnpFractVarExpl  Mixing  Nullh2
+0      12176    snp4091.0    0        0    90516  0.000000e+00  -0.493559     0.000000         1.000000     0.0     0.0
+1     437725  snp153432.0    0        0  2947536  1.244040e-69  -0.483497     0.010016         0.979615     0.0     0.0
+2     424033  snp148269.0    0        0  2918847  2.279815e-55  -0.473568     0.014046         0.959497     0.0     0.0
+3      51118   snp17774.0    0        0   296305  2.279815e-55  -0.473568     0.014046         0.959497     0.0     0.0
+4     365085  snp127465.0    0        0  2558338  4.321279e-55  -0.473297     0.014138         0.958949     0.0     0.0
+5     144140   snp49503.0    0        0   954916  1.496691e-47  -0.464327     0.016903         0.940775     0.0     0.0
+6     361732  snp126185.0    0        0  2555389  3.690497e-47  -0.463762     0.017061         0.939630     0.0     0.0
+7     311230  snp107751.0    0        0  2067232  9.396137e-47  -0.463165     0.017225         0.938420     0.0     0.0
+8     200154   snp68764.0    0        0  1251653  6.133680e-42  -0.455059     0.019305         0.921995     0.0     0.0
+9     281792   snp97062.0    0        0  1778246  6.133680e-42  -0.455059     0.019305         0.921995     0.0     0.0
+########################################
+########################################
+--------------FaSTLMM done--------------
+########################################
+56.26user 4.47system 1:04.57elapsed 94%CPU (0avgtext+0avgdata 413988maxresident)k
+125008inputs+99432outputs (129major+483282minor)pagefaults 0swaps
+['findSNPs_assignPheno', 'FaSTLMM']
+Dictionary read for phenotype assignment: {90516 : 'G'}
+------------------findSNPs_assignPheno------------------
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N100.
+################################################################################
+/local/data/rommes/bin/lib/python2.7/site-packages/pysnptools/snpreader/bed.py:39: FutureWarning: 'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'
+  warnings.warn("'count_A1' was not set. For now it will default to 'False', but in the future it will default to 'True'", FutureWarning)
+single_snp function started
+single_snp function terminated
+manhattan_plot function started
+Traceback (most recent call last):
+  File "single_snp_at.py", line 73, in <module>
+    flutil.manhattan_plot(results_df.as_matrix(["Chr", "ChrPos", "PValue"]), pvalue_line=1e-50, vline_significant=True, marker="O", xaxis_unit_bp=False)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/fastlmm/util/util.py", line 544, in manhattan_plot
+    plt.scatter(chr_pos_list,y,marker=marker,c=_color_list(array[:,0],rle),edgecolor='none',s=y/max_y*20+0.5, alpha=alpha)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/matplotlib/pyplot.py", line 3251, in scatter
+    edgecolors=edgecolors, data=data, **kwargs)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/matplotlib/__init__.py", line 1812, in inner
+    return func(ax, *args, **kwargs)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/matplotlib/axes/_axes.py", line 3877, in scatter
+    marker_obj = mmarkers.MarkerStyle(marker)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/matplotlib/markers.py", line 171, in __init__
+    self.set_marker(marker)
+  File "/local/data/rommes/bin/lib/python2.7/site-packages/matplotlib/markers.py", line 252, in set_marker
+    ' {0}'.format(marker))
+ValueError: Unrecognized marker style O
+Command exited with non-zero status 1
+46.30user 7.60system 1:02.67elapsed 86%CPU (0avgtext+0avgdata 372272maxresident)k
+101696inputs+90064outputs (109major+374432minor)pagefaults 0swaps
+['FaSTLMM']
+------------------------FaSTLMM------------------------
+Pipeline done. Files saved under output/output_N100.
+################################################################################

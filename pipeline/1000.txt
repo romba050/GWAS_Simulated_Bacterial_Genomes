@@ -1,0 +1,12 @@
+Reading output/output_N1000/s_aureus_EnsemblBacteria/MSA/MSA_all_dna.phy...
+The lists 'IIDS' and 'sequences' from <MSA>.phy file are saved as text under output/output_N1000/concatDNA/IIDS_and_sequences
+Concatenated sequences from <MSA>.phy file saved under output/output_N1000/concatDNA/concatDNA.phy
+########################################
+--------------concatDNA done------------
+########################################
+2311.47user 658.35system 49:28.59elapsed 100%CPU (0avgtext+0avgdata 10847984maxresident)k
+15930408inputs+34725440outputs (0major+146760208minor)pagefaults 0swaps
+['concatDNA']
+------------------------concatDNA------------------------
+Pipeline done. Files saved under output/output_N1000.
+################################################################################
