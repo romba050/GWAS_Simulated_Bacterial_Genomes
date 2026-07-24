@@ -6,7 +6,7 @@ Saarland University, Center for Bioinformatics
 
 ## Overview
 
-This project benchmarks genome-wide association studies (GWAS) for identifying relevant SNPs in bacterial genomes, with a focus on *Staphylococcus aureus* and antibiotic resistance phenotypes.
+This project benchmarks genome-wide association studies (GWAS) for identifying relevant SNPs in simulated bacterial genomes, with a focus on *Staphylococcus aureus* and antibiotic resistance phenotypes.
 
 ## Key Components
 
@@ -71,8 +71,96 @@ The analysis pipeline consists of five main steps:
 
 ## Usage
 
+### Historical Context (2016)
+
+The original pipeline for this thesis was executed using a custom Python orchestrator:
+
 ```bash
-python2 pipeline.py all <in_subfolder> <out_subfolder>
+python2 pipeline/pipeline.py all <in_subfolder> <out_subfolder>
+```
+
+During early development in 2016, two pipeline steps (fasta2darwin and alfsim) were prototyped with Snakemake, as evidenced by the metadata in `pipeline/.snakemake/`. However, the final thesis runs used the Python orchestrator (`pipeline/pipeline.py`) for all steps.
+
+### Reproducible Pipeline with Snakemake (2026)
+
+For reproducibility and modern workflow management, a complete Snakemake workflow has been reconstructed that replicates all five pipeline steps. This workflow:
+
+- Faithfully reproduces the exact commands and step order from `pipeline/pipeline.py`
+- Uses wildcards to process multiple sample sizes (N=100, 250, 500, ..., 2000)
+- Provides dependency tracking and parallel execution capabilities
+- Documents the complete analysis workflow
+
+#### Workflow Rules
+
+The Snakemake pipeline implements these five rules:
+
+1. **fasta2darwin_genome**: Convert FASTA to Darwin database format
+   - Input: `pipeline/input/input_N{n}/s_aureus_EnsemblBacteria.fa`
+   - Output: `output/output_N{n}/s_aureus_EnsemblBacteria.db`
+
+2. **alfsim**: Simulate evolved bacterial genomes
+   - Input: `.drw` parameter file and `.db` database
+   - Output: Simulated genomes and MSA alignment
+
+3. **concatDNA**: Concatenate multi-block phylip alignments
+   - Input: `MSA_all_dna.phy` from alfsim
+   - Output: Concatenated phylip file and sequence list
+
+4. **findSNPs_assignPheno**: Identify SNPs and assign phenotypes
+   - Input: Concatenated sequences and phenotype dictionary
+   - Output: PLINK format files (.ped, .map, .bed, .bim, .fam) and phenotype file
+
+5. **fastlmm**: Genome-wide association analysis
+   - Input: PLINK files and phenotypes
+   - Output: Association results and Manhattan plot
+
+#### Workflow Diagram
+
+![Pipeline DAG](rulegraph.svg)
+
+The complete dependency graph showing all sample sizes is available in [dag.svg](dag.svg).
+
+#### Running the Pipeline
+
+**Dry run** (test workflow without execution):
+```bash
+snakemake -n --cores 1
+# Or with uv:
+uv run --with snakemake snakemake -n --cores 1
+```
+
+**Generate workflow visualizations**:
+```bash
+snakemake --dag | dot -Tsvg > dag.svg
+snakemake --rulegraph | dot -Tsvg > rulegraph.svg
+```
+
+**Execute the pipeline** (requires legacy tools):
+```bash
+snakemake --cores 4 --use-conda
+```
+
+#### Requirements
+
+The pipeline requires several legacy tools that may be challenging to install on modern systems:
+
+- **ALF (Artificial Life Framework)**: Not available in standard conda channels. Must be compiled from source: https://www.cbrg.ethz.ch/services/alf
+- **Python 2.7**: Required for the original scripts (concatDNA.py, findSNPs_assignPheno.py, single_snp_at.py)
+- **FaST-LMM**: Last Python 2-compatible version is 0.2.32, may need manual pip installation
+- **PLINK 1.9**: Available via conda/bioconda
+
+Conda environment files are provided in `envs/` with documented installation notes.
+
+#### Configuration
+
+Edit `config.yaml` to configure which sample sizes to process:
+
+```yaml
+sample_sizes:
+  - "100"
+  - "250"
+  - "500"
+  # ... add or remove as needed
 ```
 
 See Chapter 3 of the thesis for detailed pipeline documentation.

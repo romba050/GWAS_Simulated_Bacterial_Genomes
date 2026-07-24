@@ -1,0 +1,17 @@
+# Configuration for GWAS simulation Snakemake pipeline
+
+# Sample sizes to process (corresponds to input_N{n} folders)
+sample_sizes:
+  - "100"
+  - "250"
+  - "500"
+  - "600"
+  - "700"
+  - "750"
+  - "800"
+  - "900"
+  - "1000"
+  - "2000"
+
+# Base reference genome
+reference_genome: "s_aureus_EnsemblBacteria"

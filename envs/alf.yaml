@@ -1,0 +1,20 @@
+# Conda environment for ALF (A Library Framework for genome simulation)
+# ALF includes fasta2darwin and alfsim tools
+
+name: alf
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  # ALF is a legacy tool from 2012 and may not be available in modern conda
+  # If ALF cannot be installed via conda, you will need to:
+  # 1. Download ALF from https://www.cbrg.ethz.ch/services/alf
+  # 2. Compile from source
+  # 3. Add the binaries to your PATH
+
+  # Placeholder for ALF - may need manual installation
+  # - alf  # Not available in standard conda channels
+
+  # Basic dependencies
+  - python=2.7

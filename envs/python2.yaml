@@ -1,0 +1,10 @@
+# Python 2 environment for concatDNA.py
+# This script only requires basic Python 2.7 with numpy
+
+name: python2_basic
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=2.7
+  - numpy=1.16.6  # Last numpy version supporting Python 2.7

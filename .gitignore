@@ -1,1 +1,10 @@
 pipeline/output/*
+output/*
+
+# Snakemake metadata (keep pipeline/.snakemake/ as historical evidence)
+.snakemake/
+*.snakemake_timestamp
+
+# Personal notes and preparation materials (not for public repo)
+SNAKEMAKE_NOTES.md
+snakemake-test.smk

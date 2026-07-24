@@ -1,13 +1,15 @@
-	Pipeline Manual
-	by Basile Rommes
-	basilerommes@hotmail.com
-	12/10/16
+>	Pipeline Manual
+>	by Basile Rommes
+>	basilerommes@hotmail.com
+>	12/10/16
 	
+```bash
+# Usage
+python2 pipeline.py <applications> <in_subfolder> <out_subfolder>
+```
 
-$ python2 pipeline.py <applications> <in_subfolder> <out_subfolder>
 This command runs a pipeline which, based on a provided root genome, simulates a set of 
-descendants genomes, assigns a binary phenotype to each descendant based on a set of SNPs, 
-and then performs a GWAS on the descendants.
+descendants genomes, assigns a binary phenotype to each descendant based on a set of SNPs and then performs a GWAS on the descendants.
 
 <applications: string>: This parameter takes a list of commands as a space-separated 
 string, for example, 'fasta2darwin alfsim concatDNA findSNPs_assignPheno FaSTLMM'.

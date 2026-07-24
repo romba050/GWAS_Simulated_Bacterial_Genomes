@@ -1,0 +1,31 @@
+# Python 2 environment for GWAS analysis
+# Required for findSNPs_assignPheno.py and single_snp_at.py
+
+name: python2_gwas
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=2.7
+  - numpy=1.16.6  # Last numpy version supporting Python 2.7
+  - pandas=0.24.2  # Last pandas version supporting Python 2.7
+  - matplotlib=2.2.5  # Compatible with Python 2.7
+
+  # PLINK for genotype file conversion
+  - plink=1.90b6.21
+
+  # FaST-LMM may not be available for Python 2.7 in modern conda
+  # If fastlmm cannot be installed, you may need to:
+  # 1. Use pip2 install fastlmm==0.2.32 (last Python 2 compatible version)
+  # 2. Or run the pipeline up to step 4 and use an alternative association tool
+
+  # Uncomment if available in your conda channels:
+  # - fastlmm
+
+  # Alternative: install via pip within the conda environment
+  - pip
+  - pip:
+    # Attempt to install FaST-LMM via pip if conda package unavailable
+    # This may fail on modern systems due to Python 2.7 deprecation
+    # - fastlmm==0.2.32
